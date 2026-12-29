@@ -39,6 +39,8 @@ function CountryFlag({ emoji, alt }: { emoji: string; alt: string }) {
       src={`${flagBaseUrl}/${countryCode}.png`}
       className="w-4.5 h-3 object-cover rounded-2xs shrink-0 shadow-2xs border border-border/50"
       alt={alt}
+      width={18}
+      height={12}
       onError={() => setError(true)}
     />
   );
