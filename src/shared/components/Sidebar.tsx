@@ -13,6 +13,8 @@ import {
   toggleExpandedSection,
 } from "@/shared/utils/sidebarExpansionState";
 import { APP_CONFIG } from "@/shared/constants/appConfig";
+import { requestServerAction } from "@/shared/utils/dashboardShellActions";
+import { useNotificationStore } from "@/store/notificationStore";
 import {
   SidebarContent,
   SidebarFooter,
@@ -476,25 +478,25 @@ export default function Sidebar({ isMacElectron = false }: SidebarProps) {
 
   const handleShutdown = async () => {
     setIsShuttingDown(true);
-    try {
-      await fetch("/api/shutdown", { method: "POST" });
-    } catch {
-      // Expected to fail as server shuts down
-    }
+    const accepted = await requestServerAction("/api/shutdown");
     setIsShuttingDown(false);
     setShowShutdownModal(false);
+    if (!accepted) {
+      useNotificationStore.getState().error(tc("error"), t("shutdown"));
+      return;
+    }
     setIsDisconnected(true);
   };
 
   const handleRestart = async () => {
     setIsRestarting(true);
-    try {
-      await fetch("/api/restart", { method: "POST" });
-    } catch {
-      // Expected to fail as server restarts
-    }
+    const accepted = await requestServerAction("/api/restart");
     setIsRestarting(false);
     setShowRestartModal(false);
+    if (!accepted) {
+      useNotificationStore.getState().error(tc("error"), t("restart"));
+      return;
+    }
     setIsDisconnected(true);
     setTimeout(() => globalThis.location.reload(), 3000);
   };

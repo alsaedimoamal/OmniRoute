@@ -46,6 +46,7 @@ import DegradationBadge from "./DegradationBadge";
 import LanguageSelector from "./LanguageSelector";
 import ProviderIcon from "./ProviderIcon";
 import { useTranslations } from "next-intl";
+import { useNotificationStore } from "@/store/notificationStore";
 import {
   OAUTH_PROVIDERS,
   APIKEY_PROVIDERS,
@@ -250,10 +251,12 @@ export default function Header({ onOpenCommandPalette }: HeaderProps) {
       if (res.ok) {
         router.push("/login");
         router.refresh();
+        return;
       }
     } catch (err) {
       console.error("Failed to logout:", err);
     }
+    useNotificationStore.getState().error(tc("error"), t("logout"));
   };
 
   return (

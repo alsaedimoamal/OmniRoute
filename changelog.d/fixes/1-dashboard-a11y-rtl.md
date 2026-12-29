@@ -1,0 +1,1 @@
+- **fix(dashboard):** Show an error when shutdown, restart or logout fails, open the command palette with Ctrl/Cmd+K on non-Latin keyboard layouts, and fix RTL and accessibility issues on the home dashboard. ([#1](https://github.com/alsaedimoamal/OmniRoute/pull/1))

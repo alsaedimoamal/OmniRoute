@@ -18,6 +18,7 @@ import {
 import { installBasePathFetch } from "@/shared/utils/basePathFetch";
 import { trackDashboardActivity } from "@/shared/utils/dashboardActivity";
 import { useTranslations } from "next-intl";
+import { isCommandPaletteShortcut } from "@/shared/utils/dashboardShellActions";
 
 const isE2EMode = process.env.NEXT_PUBLIC_OMNIROUTE_E2E_MODE === "1";
 
@@ -66,7 +67,7 @@ export default function DashboardShell({
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+      if (isCommandPaletteShortcut(e)) {
         e.preventDefault();
         setCommandPaletteOpen((prev) => !prev);
       }
